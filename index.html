@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Something for You 🎀</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Parisienne&display=swap');
+
+        :root {
+            --pink: #e9a8bd;
+            --deep: #a75f7c;
+            --pale: #fff0f4;
+            --cream: #fffaf6;
+            --ink: #714c5c;
+            --gold: #c6a36c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f8e7ed;
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        #petals {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -30px;
+            animation: petalFall linear forwards;
+        }
+
+        @keyframes petalFall {
+            to {
+                transform: translateY(110vh) rotate(650deg);
+                opacity: 0;
+            }
+        }
+
+        .shell {
+            width: min(92%, 650px);
+            margin: 22px auto;
+            min-height: 92vh;
+            position: relative;
+            z-index: 2;
+            border: 1px solid #e6c3cf;
+            border-radius: 25px;
+            background: var(--cream);
+            box-shadow: 0 15px 60px #a75f7c20;
+            overflow: hidden;
+        }
+
+        .topline {
+            text-align: center;
+            padding: 19px 10px 12px;
+            color: #b77b91;
+            font-size: 10px;
+            letter-spacing: 4px;
+        }
+
+        .progress {
+            display: flex;
+            gap: 5px;
+            padding: 0 22px 15px;
+        }
+
+        .progress span {
+            height: 3px;
+            flex: 1;
+            background: #f0dce3;
+            border-radius: 10px;
+            transition: .5s;
+        }
+
+        .progress span.done {
+            background: #c77f9c;
+        }
+
+        .page {
+            display: none;
+            padding: 25px 24px 35px;
+            min-height: 650px;
+            text-align: center;
+            animation: show .65s ease;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes show {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .kicker {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #bd8298;
+            margin-bottom: 18px;
+        }
+
+        h1,
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: clamp(34px, 8vw, 48px);
+            color: #9e6079;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 26px;
+            color: #a56c82;
+            margin: 15px 0;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #80616f;
+            margin: 12px 0;
+        }
+
+        .script {
+            font-family: 'Parisienne', cursive;
+            font-size: 35px;
+            color: #b77a92;
+        }
+
+        .hero-art {
+            width: 100%;
+            height: 220px;
+            border-radius: 18px;
+            margin: 22px 0;
+            background:
+                linear-gradient(#f7dce5aa, #f7dce566),
+                url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900') center/cover;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-art span {
+            font-size: 75px;
+            filter: drop-shadow(0 5px 10px #92566a30);
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-9px) rotate(3deg);
+            }
+        }
+
+        button {
+            border: 1px solid #dca6b8;
+            background: #c47f9b;
+            color: white;
+            padding: 14px 23px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 11px;
+            letter-spacing: 1px;
+            transition: .3s;
+            margin: 9px 4px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px #bd789b45;
+        }
+
+        button.secondary {
+            background: transparent;
+            color: #a56d82;
+        }
+
+        button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .divider {
+            width: 65%;
+            height: 1px;
+            margin: 20px auto;
+            background: linear-gradient(90deg, transparent, #d5a5b7, transparent);
+        }
+
+        .card {
+            background: #fff0f3;
+            border: 1px solid #f0d5de;
+            border-radius: 17px;
+            padding: 20px;
+            width: 100%;
+            margin: 12px 0;
+        }
+
+        .pearls {
+            color: #c49b9e;
+            letter-spacing: 7px;
+            font-size: 14px;
+            margin: 15px;
+        }
+
+        .objects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .object {
+            border: 1px solid #edd2db;
+            background: #fff4f6;
+            padding: 20px 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: .3s;
+            min-height: 115px;
+        }
+
+        .object:hover {
+            transform: translateY(-4px);
+            background: #fce4ec;
+        }
+
+        .object .emoji {
+            font-size: 35px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .object small {
+            color: #a26c81;
+            font-size: 11px;
+        }
+
+        #surpriseText {
+            min-height: 65px;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: #a15d7b;
+            line-height: 1.6;
+        }
+
+        .scrapbook {
+            background: #fff;
+            padding: 14px;
+            width: 90%;
+            transform: rotate(-2deg);
+            box-shadow: 0 5px 20px #956b771b;
+            margin: 18px auto;
+        }
+
+        .scrapbook img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+
+        .scrapbook p {
+            font-family: 'Parisienne', cursive;
+            font-size: 25px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 14px;
+            min-height: 95px;
+            border: 1px solid #e8c7d2;
+            border-radius: 12px;
+            background: #fffaf8;
+            color: #714c5c;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .gifts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            width: 100%;
+            margin: 25px 0;
+        }
+
+        .gift {
+            border: 1px solid #e9c6d3;
+            background: #fff1f4;
+            border-radius: 15px;
+            padding: 16px 4px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .gift:hover,
+        .gift.selected {
+            background: #f7dce7;
+            transform: translateY(-5px);
+            border-color: #c17d99;
+        }
+
+        .gift span {
+            font-size: 36px;
+            display: block;
+        }
+
+        .gift small {
+            font-size: 10px;
+            color: #96657a;
+        }
+
+        #giftResult {
+            width: 100%;
+            min-height: 80px;
+            background: #fff2f5;
+            border-radius: 15px;
+            padding: 15px;
+            color: #a05e79;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .letter {
+            background: #fff6f2;
+            border: 1px solid #e9d5c9;
+            padding: 25px 20px;
+            width: 100%;
+            border-radius: 4px 18px 4px 18px;
+            text-align: left;
+            box-shadow: 0 6px 20px #956b7710;
+        }
+
+        .letter p {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            line-height: 2;
+        }
+
+        /* PAGE 4: MESSAGE FORM */
+        .reply-form {
+            width: 100%;
+            margin-top: 22px;
+            padding: 20px;
+            background: #fff0f4;
+            border: 1px solid #f0d5de;
+            border-radius: 17px;
+            text-align: center;
+        }
+
+        .reply-form h2 {
+            margin-top: 0;
+        }
+
+        .reply-form input,
+        .reply-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #e8c7d2;
+            border-radius: 12px;
+            background: #fffaf8;
+            color: #714c5c;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .reply-form textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        #replyStatus {
+            min-height: 24px;
+            font-size: 13px;
+            color: #a75f7c;
+        }
+
+        .final {
+            width: 100%;
+            background: linear-gradient(145deg, #fff0f4, #f8dce7);
+            padding: 25px 16px;
+            border: 1px solid #e7b6c8;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px #bb789b22;
+        }
+
+        .final h1 {
+            font-size: clamp(35px, 9vw, 58px);
+            text-shadow: 0 3px 15px #fff;
+        }
+
+        .final p {
+            color: #86566c;
+        }
+
+        #finalPetal {
+            font-size: 55px;
+            margin: 15px;
+            animation: float 3s infinite;
+        }
+
+        .footer {
+            padding: 20px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #b78a9c;
+        }
+
+        /* MUSIC NOTIFICATION */
+        .music-prompt {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(113, 76, 92, .25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            animation: musicFadeIn .5s ease;
+        }
+
+        .music-prompt-card {
+            width: min(360px, 100%);
+            padding: 30px 24px;
+            text-align: center;
+            background: #fffaf6;
+            border: 1px solid #e6c3cf;
+            border-radius: 22px;
+            box-shadow: 0 15px 50px #714c5c30;
+            animation: musicFloatIn .65s ease;
+        }
+
+        .music-prompt-bow {
+            font-size: 42px;
+            margin-bottom: 8px;
+        }
+
+        .music-prompt-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: #a75f7c;
+            font-size: 25px;
+            font-weight: 500;
+            margin: 8px 0;
+        }
+
+        .music-prompt-card p {
+            font-size: 13px;
+            color: #80616f;
+            margin: 10px 0 18px;
+        }
+
+        .music-prompt-card button {
+            width: 100%;
+            margin: 6px 0;
+        }
+
+        .music-prompt-card button.prompt-later {
+            background: transparent;
+            color: #a56d82;
+        }
+
+        .music-prompt.closing {
+            animation: musicFadeOut .35s ease forwards;
+        }
+
+        @keyframes musicFadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes musicFloatIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes musicFadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        /* FLOATING MUSIC BUTTON */
+        .music-control {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 100;
+            margin: 0;
+            padding: 11px 17px;
+            border: 1px solid #dca6b8;
+            background: rgba(255, 250, 246, .96);
+            color: #a75f7c;
+            border-radius: 30px;
+            box-shadow: 0 5px 20px #714c5c20;
+            font-size: 11px;
+            letter-spacing: .5px;
+        }
+
+        .music-control:hover {
+            background: #fff0f4;
+        }
+
+        @media(max-width:450px) {
+            .page {
+                padding: 24px 17px;
+            }
+
+            .hero-art {
+                height: 180px;
+            }
+
+            .shell {
+                margin: 10px auto;
+            }
+
+            .music-control {
+                right: 12px;
+                bottom: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- MUSIC NOTIFICATION -->
+    <div class="music-prompt" id="musicPrompt">
+        <div class="music-prompt-card">
+            <div class="music-prompt-bow">🎀</div>
+            <h2>A little music?</h2>
+            <p>A little music makes everything sweeter...</p>
+            <button onclick="acceptMusic()">YES, PLAY MUSIC ♫</button>
+            <button class="prompt-later" onclick="dismissMusic()">MAYBE LATER</button>
+        </div>
+    </div>
+
+    <!-- BACKGROUND MUSIC: keep music.mp3 in the same folder -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- FLOATING MUSIC CONTROL -->
+    <button class="music-control" id="musicButton" onclick="toggleMusic()">
+        ♫ MUSIC: OFF
+    </button>
+
+    <div id="petals"></div>
+
+    <div class="shell">
+        <div class="topline">✧ A LITTLE SOMETHING FOR YOU ✧</div>
+
+        <div class="progress" id="progress">
+            <span class="done"></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
+
+        <!-- PAGE 1: INVITATION -->
+        <section class="page active">
+            <div class="kicker">A PRIVATE LITTLE GIFT</div>
+            <div class="script">just for you...</div>
+            <h1>A Little Something<br>for You 🎀</h1>
+
+            <div class="hero-art">
+                <span>🎀</span>
+            </div>
+
+            <p>Hello, pretty human! ♡</p>
+            <p>
+                I made a tiny little world for you.
+                There are flowers, a few secrets,
+                some unexpected surprises...
+                and something waiting at the end.
+            </p>
+
+            <div class="pearls">○ ○ ○ ○ ○</div>
+
+            <button onclick="next()">OPEN YOUR LITTLE GIFT ♡</button>
+            <p class="small">Please don't skip anything. I put effort into this. 😂</p>
+        </section>
+
+        <!-- PAGE 2: CLICKABLE SURPRISES -->
+        <section class="page">
+            <div class="kicker">CHAPTER 01 · LITTLE DISCOVERIES</div>
+            <h1>Pick a little magic ♡</h1>
+
+            <p>
+                Four tiny things are waiting here.
+                Touch each one and see what happens.
+            </p>
+
+            <div class="objects">
+                <div class="object" onclick="reveal(0,this)">
+                    <span class="emoji">🌷</span>
+                    <small>A LITTLE FLOWER</small>
+                </div>
+
+                <div class="object" onclick="reveal(1,this)">
+                    <span class="emoji">🦋</span>
+                    <small>A LITTLE BUTTERFLY</small>
+                </div>
+
+                <div class="object" onclick="reveal(2,this)">
+                    <span class="emoji">🎀</span>
+                    <small>A LITTLE RIBBON</small>
+                </div>
+
+                <div class="object" onclick="reveal(3,this)">
+                    <span class="emoji">⭐</span>
+                    <small>A LITTLE STAR</small>
+                </div>
+            </div>
+
+            <div id="surpriseText">
+                Choose something to reveal its secret...
+            </div>
+
+            <p id="objectCount" class="small">0 / 4 DISCOVERED</p>
+
+            <button id="objectNext" disabled onclick="next()">
+                I'VE FOUND EVERYTHING ♡
+            </button>
+        </section>
+
+        <!-- PAGE 3: SCRAPBOOK -->
+        <section class="page">
+            <div class="kicker">CHAPTER 02 · LITTLE MEMORIES</div>
+            <h1>Our little scrapbook ♡</h1>
+            <p>Some memories deserve their own little place.</p>
+
+            <div class="scrapbook">
+                <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=800" alt="Happy friends">
+                <p>Life is sweeter with lovely people.</p>
+            </div>
+
+            <div class="card">
+                <h2>A tiny reminder...</h2>
+                <p>
+                    The funniest conversations,
+                    the random jokes, the silly moments
+                    and all those little things
+                    that make a friendship special.
+                </p>
+            </div>
+
+            <p>Write a favourite memory here (optional).</p>
+            <textarea id="memory" placeholder="Remember that time when..."></textarea>
+
+            <button onclick="saveMemory()">SAVE THIS MEMORY ♡</button>
+            <button onclick="next()">NEXT LITTLE CHAPTER →</button>
+        </section>
+
+        <!-- PAGE 4: LETTER -->
+        <section class="page">
+            <div class="kicker">CHAPTER 03 · A LITTLE LETTER</div>
+            <h1>Something from my heart 💌</h1>
+            <div class="pearls">♡ ○ ♡ ○ ♡</div>
+
+            <div class="letter">
+                <p>Dear you,</p>
+
+                <p>
+                    You know, not everyone becomes
+                    an important part of someone's life.
+                </p>
+
+                <p>
+                    Some people just have a way of making
+                    ordinary days feel a little brighter.
+                </p>
+
+                <p>
+                    They bring laughter, unexpected memories,
+                    random conversations and a kind of happiness
+                    that doesn't need any special occasion.
+                </p>
+
+                <p>And honestly, I'm glad our paths crossed.</p>
+
+                <p>
+                    Please never stop being the wonderfully
+                    unique person you are.
+                </p>
+
+                <p>With a little extra appreciation,</p>
+                <p class="script">Your favourite troublemaker ♡</p>
+            </div>
+
+            <div class="reply-form">
+                <h2>A little note for me? 💌</h2>
+                <p>If you'd like, leave me a message before the new year begins.</p>
+
+                <form id="friendMessageForm">
+                    <!-- NEW: NAME FIELD -->
+                    <input type="text" id="friendName" name="name" placeholder="Your name..." required maxlength="100">
+
+                    <!-- MESSAGE FIELD -->
+                    <textarea id="friendMessage" name="message" placeholder="Write your little message here..." required
+                        maxlength="3000"></textarea>
+
+                    <button type="submit" id="sendMessageButton">
+                        SEND MY MESSAGE ♡
+                    </button>
+
+                    <p id="replyStatus" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <button onclick="next()">I HAVE ONE MORE SURPRISE →</button>
+        </section>
+
+        <!-- PAGE 5: GIFT SELECTION -->
+        <section class="page">
+            <div class="kicker">CHAPTER 04 · THE LITTLE GIFT SHOP</div>
+            <h1>Choose your present! 🎁</h1>
+
+            <p>
+                Three gifts. One choice.
+                All of them are yours.
+            </p>
+
+            <div class="gifts">
+                <div class="gift" onclick="chooseGift(0,this)">
+                    <span>🎀</span>
+                    <small>THE MYSTERY BOX</small>
+                </div>
+
+                <div class="gift" onclick="chooseGift(1,this)">
+                    <span>🌸</span>
+                    <small>THE FLOWER BOX</small>
+                </div>
+
+                <div class="gift" onclick="chooseGift(2,this)">
+                    <span>💌</span>
+                    <small>THE SECRET LETTER</small>
+                </div>
+            </div>
+
+            <div id="giftResult">
+                Your gift is waiting...
+            </div>
+
+            <button onclick="next()" id="giftNext" disabled>
+                TAKE ME TO THE LAST SURPRISE ♡
+            </button>
+        </section>
+
+        <!-- PAGE 6: SUSPENSE -->
+        <section class="page">
+            <div class="kicker">CHAPTER 05 · ALMOST THERE</div>
+
+            <div class="hero-art">
+                <span>🕊️</span>
+            </div>
+
+            <div class="script">one little thing...</div>
+            <h1>Before the final reveal.</h1>
+
+            <p>You know what?</p>
+
+            <p>
+                I could have just sent you a normal message.
+                Two lines, a few emojis and that's it.
+            </p>
+
+            <p>But some people deserve a little extra effort.</p>
+            <h2>And you're one of them. ♡</h2>
+
+            <div class="divider"></div>
+
+            <p>
+                Now close your eyes for a second.
+                Just kidding. You need them for the next button. 😂
+            </p>
+
+            <button onclick="startReveal(this)">
+                OPEN THE FINAL GIFT ✨
+            </button>
+        </section>
+
+        <!-- PAGE 7: FINAL REVEAL -->
+        <section class="page">
+            <div class="kicker">A LITTLE SURPRISE, JUST FOR YOU</div>
+
+            <div class="final">
+                <div id="finalPetal">🌹</div>
+                <div class="script">the moment we've been waiting for...</div>
+
+                <h1>HAPPY NEW YEAR</h1>
+                <h1>2027! ✨</h1>
+
+                <div class="pearls">○ ♡ ○ ♡ ○</div>
+
+                <h2>To one of my favourite humans! 💗</h2>
+
+                <p>
+                    Surprise! After all those pages,
+                    flowers, gifts and mysterious little clues...
+                    this was what I wanted to tell you.
+                </p>
+
+                <div class="divider"></div>
+
+                <p>
+                    May 2027 be gentle with your heart
+                    and generous with your dreams.
+                </p>
+
+                <p>
+                    May you have countless reasons to smile,
+                    new adventures to remember,
+                    beautiful opportunities to explore
+                    and the courage to chase everything
+                    you've ever wished for.
+                </p>
+
+                <p>
+                    May your days be filled with laughter,
+                    your heart with peace,
+                    and your life with people
+                    who appreciate you just as you are.
+                </p>
+
+                <div class="divider"></div>
+
+                <h2>And one little wish from me...</h2>
+
+                <p>
+                    I hope we make even more silly memories,
+                    have even more random conversations
+                    and keep annoying each other
+                    for a very, very long time. 😂
+                </p>
+
+                <h1>CHEERS TO 2027! 🥂</h1>
+                <p class="script">Stay magical, always. ♡</p>
+            </div>
+
+            <button onclick="location.reload()">
+                ↻ READ MY LITTLE GIFT AGAIN
+            </button>
+        </section>
+
+        <div class="footer">
+            MADE WITH ♡ AND A LITTLE BIT OF MAGIC
+        </div>
+    </div>
+
+    <script>
+        // PAGE 4: SEND HER NAME AND MESSAGE TO FORMSPREE
+        const friendMessageForm = document.getElementById('friendMessageForm');
+        const replyStatus = document.getElementById('replyStatus');
+        const sendMessageButton = document.getElementById('sendMessageButton');
+
+        friendMessageForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById('friendName').value.trim();
+            const message = document.getElementById('friendMessage').value.trim();
+
+            if (!name || !message) {
+                replyStatus.textContent = 'Please enter your name and write a little message. ♡';
+                return;
+            }
+
+            sendMessageButton.disabled = true;
+            sendMessageButton.textContent = 'SENDING...';
+            replyStatus.textContent = '';
+
+            try {
+                const response = await fetch('https://formspree.io/f/xbgybdaq', {
+                    method: 'POST',
+                    body: new FormData(friendMessageForm),
+                    headers: {'Accept': 'application/json'}
+                });
+
+                if (response.ok) {
+                    friendMessageForm.reset();
+                    replyStatus.textContent = 'Your little message has been sent! Thank you. 🎀';
+                    sendMessageButton.textContent = 'MESSAGE SENT ♡';
+                } else {
+                    throw new Error('The form could not be submitted.');
+                }
+            } catch (error) {
+                replyStatus.textContent = 'Sorry, the message could not be sent. Please try again.';
+                sendMessageButton.disabled = false;
+                sendMessageButton.textContent = 'TRY AGAIN ♡';
+            }
+        });
+
+        // NAVIGATION
+        let current = 0;
+        const pages = document.querySelectorAll('.page');
+
+        function next() {
+            if (current < 6) {
+                pages[current].classList.remove('active');
+                current++;
+                pages[current].classList.add('active');
+
+                document.querySelectorAll('.progress span')
+                    .forEach((el, i) => {
+                        el.classList.toggle('done', i <= current);
+                    });
+
+                window.scrollTo({top: 0, behavior: 'smooth'});
+
+                if (current === 6) petals(60);
+            }
+        }
+
+        // MUSIC CONTROLS
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const musicButton = document.getElementById('musicButton');
+        const musicPrompt = document.getElementById('musicPrompt');
+
+        backgroundMusic.volume = 0.25;
+
+        function startMusic() {
+            backgroundMusic.play().then(() => {
+                musicButton.textContent = '♫ MUSIC: ON';
+            }).catch(() => {
+                musicButton.textContent = '♫ MUSIC: OFF';
+            });
+        }
+
+        function toggleMusic() {
+            if (backgroundMusic.paused) {
+                startMusic();
+            } else {
+                backgroundMusic.pause();
+                musicButton.textContent = '♫ MUSIC: OFF';
+            }
+        }
+
+        function closeMusicPrompt() {
+            musicPrompt.classList.add('closing');
+            setTimeout(() => {
+                musicPrompt.style.display = 'none';
+            }, 350);
+        }
+
+        function acceptMusic() {
+            startMusic();
+            closeMusicPrompt();
+        }
+
+        function dismissMusic() {
+            closeMusicPrompt();
+        }
+
+        // CLICKABLE SURPRISES
+        const messages = [
+            "🌷 A little flower for you: Never forget how special you are.",
+            "🦋 Like a butterfly, keep growing into every beautiful version of yourself.",
+            "🎀 A secret: You're genuinely one of the people worth making an effort for.",
+            "⭐ A little star wish: May all your lovely dreams find their way to you."
+        ];
+
+        let discovered = new Set();
+
+        function reveal(index, element) {
+            if (discovered.has(index)) return;
+
+            discovered.add(index);
+            element.style.background = '#f6dce6';
+            element.style.borderColor = '#bc7995';
+            element.querySelector('small').textContent = 'DISCOVERED ✓';
+
+            document.getElementById('surpriseText')
+                .textContent = messages[index];
+
+            document.getElementById('objectCount')
+                .textContent = discovered.size + ' / 4 DISCOVERED';
+
+            if (discovered.size === 4) {
+                document.getElementById('objectNext').disabled = false;
+            }
+        }
+
+        // MEMORY
+        function saveMemory() {
+            const text = document.getElementById('memory').value.trim();
+
+            if (!text) {
+                alert('Write a little memory first! ♡');
+                return;
+            }
+
+            alert('Your little memory is saved on this page! 💗');
+        }
+
+        // GIFTS
+        const gifts = [
+            "🎁 SURPRISE! Your mystery gift is a reminder that life still has beautiful surprises waiting for you.",
+            "🌸 Your flower gift: May your life bloom with happiness, confidence and beautiful opportunities.",
+            "💌 Your secret letter: Someone is genuinely happy that you're a part of their life. Never forget that."
+        ];
+
+        let selectedGift = false;
+
+        function chooseGift(index, element) {
+            document.querySelectorAll('.gift').forEach(g => {
+                g.classList.remove('selected');
+            });
+
+            element.classList.add('selected');
+
+            document.getElementById('giftResult').textContent =
+                gifts[index];
+
+            selectedGift = true;
+            document.getElementById('giftNext').disabled = false;
+        }
+
+        // PETALS
+        function petals(amount) {
+            const area = document.getElementById('petals');
+            const flowers = ['🌸', '🌷', '✨', '💗', '🌹', '🎀'];
+
+            for (let i = 0; i < amount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+
+                petal.textContent =
+                    flowers[Math.floor(Math.random() * flowers.length)];
+
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.fontSize = (12 + Math.random() * 18) + 'px';
+                petal.style.animationDuration = (3 + Math.random() * 4) + 's';
+
+                area.appendChild(petal);
+
+                setTimeout(() => petal.remove(), 7500);
+            }
+        }
+
+        // FINAL REVEAL
+        function startReveal(button) {
+            button.disabled = true;
+            button.textContent = 'OPENING YOUR GIFT...';
+
+            let n = 3;
+            button.textContent = '3...';
+
+            const timer = setInterval(() => {
+                n--;
+                button.textContent = n > 0 ? n + '...' : 'SURPRISE!';
+
+                if (n === 0) {
+                    clearInterval(timer);
+                    next();
+                    petals(100);
+                }
+            }, 900);
+        }
+    </script>
+</body>
+
+</html>
