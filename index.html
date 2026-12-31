@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Little Something for You 🎀</title>
+
     <style>
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Parisienne&display=swap');
 
@@ -371,7 +372,8 @@
             line-height: 2;
         }
 
-        /* PAGE 4: MESSAGE FORM */
+        /* MESSAGE FORM */
+
         .reply-form {
             width: 100%;
             margin-top: 22px;
@@ -442,6 +444,7 @@
         }
 
         /* MUSIC NOTIFICATION */
+
         .music-prompt {
             position: fixed;
             inset: 0;
@@ -530,6 +533,7 @@
         }
 
         /* FLOATING MUSIC BUTTON */
+
         .music-control {
             position: fixed;
             right: 18px;
@@ -572,12 +576,14 @@
 </head>
 
 <body>
+
     <!-- MUSIC NOTIFICATION -->
+
     <div class="music-prompt" id="musicPrompt">
         <div class="music-prompt-card">
             <div class="music-prompt-bow">🎀</div>
             <h2>A little music?</h2>
-            <p>A little music makes everything sweeter...</p> 
+            <p>A little music makes everything sweeter...</p>
             <p>I would prefer you to play the music for better experience</p>
             <button onclick="acceptMusic()">YES, PLAY MUSIC ♫</button>
             <button class="prompt-later" onclick="dismissMusic()">MAYBE LATER</button>
@@ -585,11 +591,13 @@
     </div>
 
     <!-- BACKGROUND MUSIC: keep music.mp3 in the same folder -->
+
     <audio id="backgroundMusic" loop preload="auto">
         <source src="music.mp3" type="audio/mpeg">
     </audio>
 
     <!-- FLOATING MUSIC CONTROL -->
+
     <button class="music-control" id="musicButton" onclick="toggleMusic()">
         ♫ MUSIC: OFF
     </button>
@@ -597,6 +605,7 @@
     <div id="petals"></div>
 
     <div class="shell">
+
         <div class="topline">✧ A LITTLE SOMETHING FOR YOU ✧</div>
 
         <div class="progress" id="progress">
@@ -606,7 +615,9 @@
         </div>
 
         <!-- PAGE 1: INVITATION -->
+
         <section class="page active">
+
             <div class="kicker">A PRIVATE LITTLE GIFT</div>
             <div class="script">just for you...</div>
             <h1>A Little Something<br>for You 🎀</h1>
@@ -616,6 +627,7 @@
             </div>
 
             <p>Hello, pretty human! ♡</p>
+
             <p>
                 I made a tiny little world for you.
                 There are flowers, a few secrets,
@@ -626,11 +638,15 @@
             <div class="pearls">○ ○ ○ ○ ○</div>
 
             <button onclick="next()">OPEN YOUR LITTLE GIFT ♡</button>
+
             <p class="small">Please don't skip anything. I put effort into this. 😂</p>
+
         </section>
 
         <!-- PAGE 2: CLICKABLE SURPRISES -->
+
         <section class="page">
+
             <div class="kicker">CHAPTER 01 · LITTLE DISCOVERIES</div>
             <h1>Pick a little magic ♡</h1>
 
@@ -640,6 +656,7 @@
             </p>
 
             <div class="objects">
+
                 <div class="object" onclick="reveal(0,this)">
                     <span class="emoji">🌷</span>
                     <small>A LITTLE FLOWER</small>
@@ -659,6 +676,7 @@
                     <span class="emoji">⭐</span>
                     <small>A LITTLE STAR</small>
                 </div>
+
             </div>
 
             <div id="surpriseText">
@@ -670,45 +688,80 @@
             <button id="objectNext" disabled onclick="next()">
                 I'VE FOUND EVERYTHING ♡
             </button>
+
         </section>
 
         <!-- PAGE 3: SCRAPBOOK -->
+
         <section class="page">
+
             <div class="kicker">CHAPTER 02 · LITTLE MEMORIES</div>
             <h1>Our little scrapbook ♡</h1>
             <p>Some memories deserve their own little place.</p>
 
             <div class="scrapbook">
-                <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=800" alt="Happy friends">
+                <img src="Elegant Mauve Birthday Portrait.png" alt="Happy friends">
                 <p>Life is sweeter with lovely people.</p>
             </div>
 
             <div class="card">
+
                 <h2>A tiny reminder...</h2>
+
                 <p>
                     Sometimes some funniest conversations,
                     some random jokes, some silly moments
                     and all those little things
-                    that make a friendship special. <br> <br>Like the question on bus which was going normally on road. I asked you - "Can you say whose bus is this?" <br> 
-                    Your reply was - "I don't know." <br>
-                    Telling your answer wrong I replied - "The Bus is of the owner itself! 🤣"
+                    that make a friendship special.
+                    <br><br>
+                    Like the question on bus which was going normally on road.
+                    I asked you - "Can you say whose bus is this?"
+                    <br>
+                    Your reply was - "I don't know."
+                    <br>
+                    Telling your answer wrong I replied -
+                    "The Bus is of the owner itself! 🤣"
                 </p>
+
             </div>
 
-            <p>Write a favourite memory here (optional).</p>
-            <textarea id="memory" placeholder="Remember that time when..."></textarea>
+            <!-- OPTIONAL NAME AND MEMORY -->
 
-            <button onclick="saveMemory()">SAVE THIS MEMORY ♡</button>
+            <div class="reply-form">
+
+                <h2>Let's save a little memory! 🎀</h2>
+
+                <p>
+                    Some memories never fade; they simply find a special corner in our hearts and stay there forever. So, please, do share one of your favourite memories.
+                </p>
+
+                <input type="text" id="memoryName" name="memory_name" placeholder="Your Precious Name..."
+                    maxlength="100">
+
+                <textarea id="memory" name="memory" placeholder="Remember that time when... "
+                    maxlength="3000"></textarea>
+
+                <p id="memoryStatus" role="status" aria-live="polite">
+                    You can skip this page if you want. ♡
+                </p>
+
+            </div>
+
             <button onclick="next()">NEXT LITTLE CHAPTER →</button>
+
         </section>
 
         <!-- PAGE 4: LETTER -->
+
         <section class="page">
+
             <div class="kicker">CHAPTER 03 · A LITTLE LETTER</div>
             <h1>Something from my heart 💌</h1>
+
             <div class="pearls">♡ ○ ♡ ○ ♡</div>
 
             <div class="letter">
+
                 <p>Dear you,</p>
 
                 <p>
@@ -735,34 +788,50 @@
                 </p>
 
                 <p>With a little extra appreciation,</p>
+
                 <p class="script">Your favourite troublemaker ♡</p>
+
             </div>
 
             <div class="reply-form">
+
                 <h2>A little note for me? 💌</h2>
-                <p>Please leave me a message before the new chapter begins. Even one reply from you would make my day.</p>
+
+                <p>
+                    Please leave me a message before the new chapter begins.
+                    Even one reply from you would make my day.
+                </p>
+
+                <!-- OPTIONAL NAME AND MESSAGE -->
 
                 <form id="friendMessageForm">
-                    <!-- NEW: NAME FIELD -->
-                    <input type="text" id="friendName" name="name" placeholder="Your name..." required maxlength="100">
 
-                    <!-- MESSAGE FIELD -->
-                    <textarea id="friendMessage" name="message" placeholder="Write your little message here..." required
-                        maxlength="3000"></textarea>
+                    <input type="text" id="friendName" name="page4_name" placeholder="Your Precious Name..."
+                        maxlength="100">
+
+                    <textarea id="friendMessage" name="message"
+                        placeholder="Write your little message here..." maxlength="3000"></textarea>
 
                     <button type="submit" id="sendMessageButton">
                         SEND MY MESSAGE ♡
                     </button>
 
                     <p id="replyStatus" role="status" aria-live="polite"></p>
+
                 </form>
+
             </div>
 
-            <button onclick="next()">I HAVE ONE MORE SURPRISE →</button>
+            <button id="continueButton" onclick="sendAnswersAndContinue()">
+                I HAVE ONE MORE SURPRISE →
+            </button>
+
         </section>
 
         <!-- PAGE 5: GIFT SELECTION -->
+
         <section class="page">
+
             <div class="kicker">CHAPTER 04 · THE LITTLE GIFT SHOP</div>
             <h1>Choose your present! 🎁</h1>
 
@@ -772,6 +841,7 @@
             </p>
 
             <div class="gifts">
+
                 <div class="gift" onclick="chooseGift(0,this)">
                     <span>🎀</span>
                     <small>THE MYSTERY BOX</small>
@@ -786,6 +856,7 @@
                     <span>💌</span>
                     <small>THE SECRET LETTER</small>
                 </div>
+
             </div>
 
             <div id="giftResult">
@@ -795,10 +866,13 @@
             <button onclick="next()" id="giftNext" disabled>
                 TAKE ME TO THE LAST SURPRISE ♡
             </button>
+
         </section>
 
         <!-- PAGE 6: SUSPENSE -->
+
         <section class="page">
+
             <div class="kicker">CHAPTER 05 · ALMOST THERE</div>
 
             <div class="hero-art">
@@ -816,6 +890,7 @@
             </p>
 
             <p>But some people deserve a little extra effort.</p>
+
             <h2>And you're one of them. ♡</h2>
 
             <div class="divider"></div>
@@ -828,14 +903,19 @@
             <button onclick="startReveal(this)">
                 OPEN THE FINAL GIFT ✨
             </button>
+
         </section>
 
         <!-- PAGE 7: FINAL REVEAL -->
+
         <section class="page">
+
             <div class="kicker">A LITTLE SURPRISE, JUST FOR YOU</div>
 
             <div class="final">
+
                 <div id="finalPetal">🌹</div>
+
                 <div class="script">the moment we've been waiting for...</div>
 
                 <h1>HAPPY NEW YEAR</h1>
@@ -884,84 +964,226 @@
                     for a very, very long time. 😂
                 </p>
 
-                <h1>CHEERS TO 2027! </h1>
+                <h1>CHEERS TO 2027!</h1>
+
                 <p class="script">Stay magical, always. ♡</p>
+
             </div>
 
             <button onclick="location.reload()">
                 ↻ READ MY LITTLE GIFT AGAIN
             </button>
+
         </section>
 
-        <div class="footer">
-        
-        </div>
+        <div class="footer"></div>
+
     </div>
 
     <script>
-        // PAGE 4: SEND HER NAME AND MESSAGE TO FORMSPREE
+
+        // FORMSPREE: ONE COMBINED EMAIL FOR PAGE 3 AND PAGE 4
+
         const friendMessageForm = document.getElementById('friendMessageForm');
         const replyStatus = document.getElementById('replyStatus');
         const sendMessageButton = document.getElementById('sendMessageButton');
+        const continueButton = document.getElementById('continueButton');
 
-        friendMessageForm.addEventListener('submit', async function (event) {
-            event.preventDefault();
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xbgybdaq';
 
-            const name = document.getElementById('friendName').value.trim();
+        let submissionSent = false;
+        let isSending = false;
+
+        // Check whether she has entered anything on either page.
+
+        function hasAnswers() {
+
+            const memoryName = document.getElementById('memoryName').value.trim();
+            const memory = document.getElementById('memory').value.trim();
+            const friendName = document.getElementById('friendName').value.trim();
             const message = document.getElementById('friendMessage').value.trim();
 
-            if (!name || !message) {
-                replyStatus.textContent = 'Please enter your name and write a little message. ♡';
+            return Boolean(memoryName || memory || friendName || message);
+
+        }
+
+
+        // Collect all answers and send them in ONE Formspree request.
+
+        async function sendAnswers(advanceAfter = false) {
+
+            // If already sent, never send a duplicate email.
+
+            if (submissionSent) {
+
+                if (advanceAfter) {
+                    next();
+                }
+
+                return;
+
+            }
+
+            // If everything is blank, let her skip without sending an email.
+
+            if (!hasAnswers()) {
+
+                replyStatus.textContent =
+                    'No worries! You can skip writing and continue. ♡';
+
+                if (advanceAfter) {
+                    next();
+                }
+
+                return;
+
+            }
+
+            // Prevent duplicate clicks while the email is being sent.
+
+            if (isSending) {
                 return;
             }
 
+            isSending = true;
+
             sendMessageButton.disabled = true;
+            continueButton.disabled = true;
+
             sendMessageButton.textContent = 'SENDING...';
-            replyStatus.textContent = '';
+            replyStatus.textContent = 'Sending your answers together... 💌';
+
+            const memoryName = document.getElementById('memoryName').value.trim();
+            const memory = document.getElementById('memory').value.trim();
+            const friendName = document.getElementById('friendName').value.trim();
+            const message = document.getElementById('friendMessage').value.trim();
+
+            // Use one name in the email.
+            // Page 3 name takes priority; Page 4 name is used if Page 3 name is blank.
+
+            const finalName = memoryName || friendName || 'Name not provided';
+
+            // Create one combined Formspree submission.
+
+            const formData = new FormData();
+
+            formData.append('name', finalName);
+            formData.append('memory', memory || 'Not provided');
+            formData.append('message', message || 'Not provided');
 
             try {
-                const response = await fetch('https://formspree.io/f/xbgybdaq', {
+
+                const response = await fetch(FORMSPREE_ENDPOINT, {
                     method: 'POST',
-                    body: new FormData(friendMessageForm),
-                    headers: {'Accept': 'application/json'}
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
                 });
 
-                if (response.ok) {
-                    friendMessageForm.reset();
-                    replyStatus.textContent = 'Your little message has been sent! Thank you. 🎀';
-                    sendMessageButton.textContent = 'MESSAGE SENT ♡';
-                } else {
+                if (!response.ok) {
                     throw new Error('The form could not be submitted.');
                 }
+
+                submissionSent = true;
+
+                replyStatus.textContent =
+                    'Your answers have been sent together! Thank you. 🎀';
+
+                sendMessageButton.textContent = 'MESSAGE SENT ♡';
+
+                // Clear the fields only after a successful submission.
+
+                document.getElementById('memoryName').value = '';
+                document.getElementById('memory').value = '';
+                document.getElementById('friendName').value = '';
+                document.getElementById('friendMessage').value = '';
+
+                if (advanceAfter) {
+
+                    setTimeout(() => {
+                        next();
+                    }, 600);
+
+                }
+
             } catch (error) {
-                replyStatus.textContent = 'Sorry, the message could not be sent. Please try again.';
+
+                replyStatus.textContent =
+                    'Sorry, the message could not be sent. Please try again.';
+
                 sendMessageButton.disabled = false;
                 sendMessageButton.textContent = 'TRY AGAIN ♡';
+
+            } finally {
+
+                isSending = false;
+                continueButton.disabled = false;
+
             }
+
+        }
+
+
+        // Clicking SEND MY MESSAGE sends everything together.
+
+        friendMessageForm.addEventListener('submit', function (event) {
+
+            event.preventDefault();
+
+            sendAnswers(false);
+
         });
 
+
+        // Clicking the existing Page 4 Next button also sends any unsent answers.
+        // If everything is blank, it simply moves to the next page.
+
+        function sendAnswersAndContinue() {
+
+            sendAnswers(true);
+
+        }
+
+
         // NAVIGATION
+
         let current = 0;
         const pages = document.querySelectorAll('.page');
 
         function next() {
+
             if (current < 6) {
+
                 pages[current].classList.remove('active');
+
                 current++;
+
                 pages[current].classList.add('active');
 
                 document.querySelectorAll('.progress span')
                     .forEach((el, i) => {
+
                         el.classList.toggle('done', i <= current);
+
                     });
 
-                window.scrollTo({top: 0, behavior: 'smooth'});
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
 
-                if (current === 6) petals(60);
+                if (current === 6) {
+                    petals(60);
+                }
+
             }
+
         }
 
+
         // MUSIC CONTROLS
+
         const backgroundMusic = document.getElementById('backgroundMusic');
         const musicButton = document.getElementById('musicButton');
         const musicPrompt = document.getElementById('musicPrompt');
@@ -969,54 +1191,86 @@
         backgroundMusic.volume = 0.25;
 
         function startMusic() {
+
             backgroundMusic.play().then(() => {
+
                 musicButton.textContent = '♫ MUSIC: ON';
+
             }).catch(() => {
+
                 musicButton.textContent = '♫ MUSIC: OFF';
+
             });
+
         }
 
         function toggleMusic() {
+
             if (backgroundMusic.paused) {
+
                 startMusic();
+
             } else {
+
                 backgroundMusic.pause();
+
                 musicButton.textContent = '♫ MUSIC: OFF';
+
             }
+
         }
 
         function closeMusicPrompt() {
+
             musicPrompt.classList.add('closing');
+
             setTimeout(() => {
+
                 musicPrompt.style.display = 'none';
+
             }, 350);
+
         }
 
         function acceptMusic() {
+
             startMusic();
             closeMusicPrompt();
+
         }
 
         function dismissMusic() {
+
             closeMusicPrompt();
+
         }
 
+
         // CLICKABLE SURPRISES
+
         const messages = [
+
             "🌷 A little flower for you: Never forget how special you are.",
+
             "🦋 Like a butterfly, keep growing into every beautiful version of yourself.",
+
             "🎀 A secret: You're genuinely one of the people worth making an effort for.",
+
             "⭐ A little star wish: May all your lovely dreams find their way to you."
+
         ];
 
         let discovered = new Set();
 
         function reveal(index, element) {
+
             if (discovered.has(index)) return;
 
             discovered.add(index);
+
             element.style.background = '#f6dce6';
             element.style.borderColor = '#bc7995';
+
             element.querySelector('small').textContent = 'DISCOVERED ✓';
 
             document.getElementById('surpriseText')
@@ -1026,34 +1280,34 @@
                 .textContent = discovered.size + ' / 4 DISCOVERED';
 
             if (discovered.size === 4) {
+
                 document.getElementById('objectNext').disabled = false;
-            }
-        }
 
-        // MEMORY
-        function saveMemory() {
-            const text = document.getElementById('memory').value.trim();
-
-            if (!text) {
-                alert('Write a little memory first! ♡');
-                return;
             }
 
-            alert('Your little memory is saved on this page! 💗');
         }
+
 
         // GIFTS
+
         const gifts = [
+
             "🎁 SURPRISE! Your mystery gift is a reminder that life still has beautiful surprises waiting for you.",
+
             "🌸 Your flower gift: May your life bloom with happiness, confidence and beautiful opportunities.",
+
             "💌 Your secret letter: Someone is genuinely happy that you're a part of their life. Never forget that."
+
         ];
 
         let selectedGift = false;
 
         function chooseGift(index, element) {
+
             document.querySelectorAll('.gift').forEach(g => {
+
                 g.classList.remove('selected');
+
             });
 
             element.classList.add('selected');
@@ -1062,51 +1316,78 @@
                 gifts[index];
 
             selectedGift = true;
+
             document.getElementById('giftNext').disabled = false;
+
         }
 
+
         // PETALS
+
         function petals(amount) {
+
             const area = document.getElementById('petals');
+
             const flowers = ['🌸', '🌷', '✨', '💗', '🌹', '🎀'];
 
             for (let i = 0; i < amount; i++) {
+
                 const petal = document.createElement('div');
+
                 petal.className = 'petal';
 
                 petal.textContent =
                     flowers[Math.floor(Math.random() * flowers.length)];
 
                 petal.style.left = Math.random() * 100 + '%';
+
                 petal.style.fontSize = (12 + Math.random() * 18) + 'px';
+
                 petal.style.animationDuration = (3 + Math.random() * 4) + 's';
 
                 area.appendChild(petal);
 
                 setTimeout(() => petal.remove(), 7500);
+
             }
+
         }
 
+
         // FINAL REVEAL
+
         function startReveal(button) {
+
             button.disabled = true;
+
             button.textContent = 'OPENING YOUR GIFT...';
 
             let n = 3;
+
             button.textContent = '3...';
 
             const timer = setInterval(() => {
+
                 n--;
+
                 button.textContent = n > 0 ? n + '...' : 'SURPRISE!';
 
                 if (n === 0) {
+
                     clearInterval(timer);
+
                     next();
+
                     petals(100);
+
                 }
+
             }, 900);
+
         }
+
     </script>
+
 </body>
 
 </html>
